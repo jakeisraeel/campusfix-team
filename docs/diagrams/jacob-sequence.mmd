@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor Student
+    participant UI as Web Interface
+    participant RS as RequestService
+    participant DB as DatabaseRepository
+
+    Student->>UI: Submit maintenance request
+    UI->>RS: createRequest(details)
+    RS->>RS: validateRequest(details)
+    alt Valid request
+        RS->>DB: save(request)
+        DB-->>RS: requestId
+        RS-->>UI: Request created
+        UI-->>Student: Display confirmation
+    else Missing information
+        RS-->>UI: Validation error
+        UI-->>Student: Request correction
+    end

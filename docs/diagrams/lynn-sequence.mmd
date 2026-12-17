@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor User
+    participant UI as Web Interface
+    participant NS as NotificationService
+    participant DB as DatabaseRepository
+
+    User->>UI: Request status update
+    UI->>NS: sendStatusUpdate(request)
+    NS->>DB: findById(requestId)
+    DB-->>NS: Request and user details
+    alt User contact is available
+        NS-->>User: Send status notification
+        NS-->>UI: Notification successful
+    else Contact unavailable
+        NS-->>UI: Notification failed
+        UI-->>User: Display notification warning
+    end

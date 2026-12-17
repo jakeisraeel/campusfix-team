@@ -1,0 +1,101 @@
+classDiagram
+direction TB
+
+class User {
+  +int userId
+  +string name
+  +string email
+  +string role
+  +login()
+  +reportProblem()
+}
+
+class MaintenanceRequest {
+  +int requestId
+  +string description
+  +string location
+  +string status
+  +string priority
+  +datetime createdAt
+  +create()
+  +updateStatus()
+  +close()
+}
+
+class RequestService {
+  +createRequest()
+  +getRequest()
+  +updateRequest()
+  +listRequests()
+}
+
+class PriorityManager {
+  +calculatePriority()
+  +prioritiseRequest()
+}
+
+class AssignmentManager {
+  +assignTechnician()
+  +reassignTechnician()
+}
+
+class Technician {
+  +int technicianId
+  +string name
+  +string specialty
+  +acceptAssignment()
+  +updateProgress()
+  +resolveRequest()
+}
+
+class FacilitiesManager {
+  +int managerId
+  +reviewRequest()
+  +approveClosure()
+}
+
+class MaintenanceHistory {
+  +int historyId
+  +string previousStatus
+  +string newStatus
+  +datetime changedAt
+  +recordChange()
+}
+
+class PhotoAttachment {
+  +int photoId
+  +string filePath
+  +uploadPhoto()
+  +deletePhoto()
+}
+
+class NotificationService {
+  +sendAssignmentNotice()
+  +sendStatusUpdate()
+}
+
+class ReportService {
+  +generateReport()
+  +summariseRequests()
+}
+
+class DatabaseRepository {
+  +save()
+  +findById()
+  +update()
+  +delete()
+}
+
+User "1" --> "0..*" MaintenanceRequest : reports
+RequestService "1" o-- "1" DatabaseRepository : uses
+RequestService ..> MaintenanceRequest : manages
+MaintenanceRequest "1" *-- "0..*" MaintenanceHistory : owns
+MaintenanceRequest "1" *-- "0..*" PhotoAttachment : owns
+PriorityManager ..> MaintenanceRequest : prioritises
+AssignmentManager ..> MaintenanceRequest : assigns
+AssignmentManager --> Technician : assigns to
+FacilitiesManager --> RequestService : reviews
+Technician --> MaintenanceRequest : handles
+NotificationService ..> User : notifies
+NotificationService ..> MaintenanceRequest : tracks
+ReportService ..> MaintenanceRequest : analyses

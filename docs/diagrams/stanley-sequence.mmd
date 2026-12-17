@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor Manager as Facilities Manager
+    participant UI as Admin Interface
+    participant PM as PriorityManager
+    participant DB as DatabaseRepository
+
+    Manager->>UI: Review maintenance request
+    UI->>PM: prioritiseRequest(requestId)
+    PM->>DB: findById(requestId)
+    DB-->>PM: Request details
+    alt Request is valid
+        PM->>DB: update(priority)
+        DB-->>PM: Updated
+        PM-->>UI: Priority assigned
+        UI-->>Manager: Display priority
+    else Request requires more information
+        PM-->>UI: Flag request for review
+        UI-->>Manager: Request more details
+    end

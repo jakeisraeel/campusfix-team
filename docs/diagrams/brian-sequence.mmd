@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor Manager as Facilities Manager
+    participant AM as AssignmentManager
+    participant DB as DatabaseRepository
+    participant Tech as Technician
+
+    Manager->>AM: assignTechnician(requestId, technicianId)
+    AM->>DB: findById(requestId)
+    DB-->>AM: Request details
+    alt Technician available
+        AM->>DB: save assignment
+        AM-->>Tech: Send assignment
+        Tech-->>AM: Accept assignment
+        AM-->>Manager: Assignment confirmed
+    else Technician unavailable
+        AM-->>Manager: Assignment rejected
+        Manager->>AM: Select another technician
+    end
