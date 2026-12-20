@@ -1,6 +1,6 @@
 # Campus Fix Masters
 
-**Course:** ICS 2314 – Software Engineering  
+**Course:** ICS 2314 â€“ Software Engineering  
 **Project:** CampusFix  
 **Development Model:** Incremental Development  
 **Architecture:** Three-Tier Layered Architecture
@@ -11,8 +11,6 @@
 |---|---|
 | Jacob Chomba | Project integration and request management |
 | Stanley Hervertz | Request lifecycle and documentation |
-| Lynn | Application structure and reporting |
-| Brian Gathungu | Facilities management and maintenance workflow |
 
 ## Project Overview
 
